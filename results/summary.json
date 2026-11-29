@@ -1,0 +1,26 @@
+{
+ "Mode1_Electricity": {
+  "target": "Max_Power_Density_mW_m2 (log10)",
+  "n_train": 320,
+  "n_test": 80,
+  "n_features": 18,
+  "best_model": "Gaussian Process",
+  "best_cv_r2": 0.893,
+  "best_test_r2": 0.891,
+  "best_test_mae": 0.099,
+  "baseline_test_r2": -0.037,
+  "seconds": 14
+ },
+ "Mode2_Wastewater": {
+  "target": "COD_Removal_pct",
+  "n_train": 320,
+  "n_test": 80,
+  "n_features": 19,
+  "best_model": "Gradient Boosting",
+  "best_cv_r2": 0.891,
+  "best_test_r2": 0.865,
+  "best_test_mae": 6.955,
+  "baseline_test_r2": -0.005,
+  "seconds": 15
+ }
+}

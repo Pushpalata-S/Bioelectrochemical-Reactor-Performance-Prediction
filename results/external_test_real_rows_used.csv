@@ -1,0 +1,49 @@
+Row_ID,Wastewater_Type,Substrate_Type,MFC_Configuration,Initial_COD_mg_L,HRT_h,COD_imputed,HRT_imputed,Power_Density_mW_per_m2_std,Mode,COD_Removal_pct
+R011,Synthetic wastewater,Synthetic wastewater,Single-chamber air-cathode,484.5,24.0,True,True,560.0,Mode1_Electricity,
+R012,Synthetic wastewater,Synthetic wastewater,Dual-chamber,484.5,24.0,True,True,528.0,Mode1_Electricity,
+R013,Swine wastewater,Swine wastewater,Single-chamber air-cathode,60000.0,162.0,False,True,1.7,Mode1_Electricity,
+R014,Synthetic wastewater,Synthetic wastewater,Dual-chamber,300.0,16.56,False,False,230.17,Mode1_Electricity,
+R029,Dairy wastewater,Dairy wastewater,Dual-chamber,3620.0,120.0,False,False,621.17,Mode1_Electricity,
+R046,Domestic wastewater,Domestic wastewater,Single-chamber air-cathode,453.0,24.0,True,True,229.0,Mode1_Electricity,
+R048,Domestic wastewater,Domestic wastewater,Single-chamber air-cathode,453.0,24.0,True,True,149.0,Mode1_Electricity,
+R049,Swine wastewater,Swine wastewater,Single-chamber air-cathode,4011.0,162.0,True,True,3.226,Mode1_Electricity,
+R050,Malt wastewater,Brewery wastewater,Single-chamber air-cathode,2361.0,108.0,True,True,0.097,Mode1_Electricity,
+R051,Domestic wastewater,Domestic wastewater,Stacked air-cathode,453.0,24.0,True,True,4.71,Mode1_Electricity,
+R052,Domestic wastewater,Domestic wastewater,Single-chamber air-cathode,453.0,24.0,True,True,14.61,Mode1_Electricity,
+R053,Domestic wastewater,Domestic wastewater,Stacked air-cathode,453.0,24.0,True,True,14.5,Mode1_Electricity,
+R054,Malt wastewater,Brewery wastewater,Stacked air-cathode,2361.0,108.0,True,True,159.0,Mode1_Electricity,
+R055,Domestic wastewater,Domestic wastewater,Stacked air-cathode,453.0,24.0,True,True,17.25,Mode1_Electricity,
+R056,Domestic wastewater,Domestic wastewater,Single-chamber air-cathode,453.0,24.0,True,True,1100.0,Mode1_Electricity,
+R057,Domestic wastewater,Domestic wastewater,Stacked air-cathode,453.0,24.0,True,True,10.74,Mode1_Electricity,
+R058,Malt wastewater,Brewery wastewater,Stacked air-cathode,2361.0,108.0,True,True,1.61,Mode1_Electricity,
+R063,Municipal wastewater,Domestic wastewater,Stacked air-cathode,453.0,24.0,True,True,7.58,Mode1_Electricity,
+R064,Vegetable-oil industry wastewater,Food processing wastewater,Dual-chamber,1758.0,96.0,True,True,6119.0,Mode1_Electricity,
+R066,Swine wastewater,Swine wastewater,Dual-chamber,4011.0,162.0,True,True,45.0,Mode1_Electricity,
+R001,Sewage (raw),Domestic wastewater,Tubular,450.0,12.0,False,False,,Mode2_Wastewater,17.0
+R002,Sewage (raw),Domestic wastewater,Tubular,450.0,12.0,False,False,,Mode2_Wastewater,54.0
+R007,Synthetic wastewater,Synthetic wastewater,Dual-chamber,600.0,16.56,False,False,,Mode2_Wastewater,70.0
+R011,Synthetic wastewater,Synthetic wastewater,Single-chamber air-cathode,582.0,18.5,True,True,,Mode2_Wastewater,70.0
+R012,Synthetic wastewater,Synthetic wastewater,Dual-chamber,582.0,18.5,True,True,,Mode2_Wastewater,79.0
+R014,Synthetic wastewater,Synthetic wastewater,Dual-chamber,300.0,16.56,False,False,,Mode2_Wastewater,85.56
+R029,Dairy wastewater,Dairy wastewater,Dual-chamber,3620.0,120.0,False,False,,Mode2_Wastewater,90.46
+R031,Swine wastewater,Swine wastewater,Constructed wetland-MFC,3022.0,24.0,True,False,,Mode2_Wastewater,80.0
+R032,Swine wastewater,Swine wastewater,Constructed wetland-MFC,583.0,24.0,False,False,,Mode2_Wastewater,64.0
+R034,Synthetic wastewater,Synthetic wastewater,Constructed wetland-MFC,200.0,6.0,False,False,,Mode2_Wastewater,71.9
+R036,Synthetic wastewater,Synthetic wastewater,Constructed wetland-MFC,314.8,24.0,False,False,,Mode2_Wastewater,100.0
+R037,Synthetic wastewater,Synthetic wastewater,Constructed wetland-MFC,58.0,48.0,False,False,,Mode2_Wastewater,89.9
+R044,Domestic wastewater,Domestic wastewater,Constructed wetland-MFC,323.0,62.4,False,False,,Mode2_Wastewater,61.0
+R046,Domestic wastewater,Domestic wastewater,Single-chamber air-cathode,350.5,19.25,True,True,,Mode2_Wastewater,80.0
+R049,Swine wastewater,Swine wastewater,Single-chamber air-cathode,3022.0,139.0,True,True,,Mode2_Wastewater,83.3
+R050,Malt wastewater,Brewery wastewater,Single-chamber air-cathode,2212.0,79.75,True,True,,Mode2_Wastewater,87.1
+R051,Domestic wastewater,Domestic wastewater,Stacked air-cathode,350.5,19.25,True,True,,Mode2_Wastewater,68.3
+R053,Domestic wastewater,Domestic wastewater,Stacked air-cathode,350.5,19.25,True,True,,Mode2_Wastewater,79.0
+R054,Malt wastewater,Brewery wastewater,Stacked air-cathode,2212.0,79.75,True,True,,Mode2_Wastewater,87.6
+R055,Domestic wastewater,Domestic wastewater,Stacked air-cathode,350.5,19.25,True,True,,Mode2_Wastewater,78.8
+R056,Domestic wastewater,Domestic wastewater,Single-chamber air-cathode,350.5,19.25,True,True,,Mode2_Wastewater,57.0
+R057,Domestic wastewater,Domestic wastewater,Stacked air-cathode,350.5,19.25,True,True,,Mode2_Wastewater,37.6
+R058,Malt wastewater,Brewery wastewater,Stacked air-cathode,2212.0,79.75,True,True,,Mode2_Wastewater,94.5
+R059,Domestic wastewater,Domestic wastewater,Stacked air-cathode,350.5,19.25,True,True,,Mode2_Wastewater,83.0
+R060,Domestic wastewater,Domestic wastewater,Stacked air-cathode,350.5,19.25,True,True,,Mode2_Wastewater,43.0
+R061,Domestic wastewater,Domestic wastewater,Stacked air-cathode,350.5,19.25,True,True,,Mode2_Wastewater,95.0
+R062,Domestic wastewater,Domestic wastewater,Stacked air-cathode,350.5,19.25,True,True,,Mode2_Wastewater,87.0
+R066,Swine wastewater,Swine wastewater,Dual-chamber,3022.0,139.0,True,True,,Mode2_Wastewater,86.0

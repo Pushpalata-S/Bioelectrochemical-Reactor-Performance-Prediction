@@ -1,4 +1,4 @@
-#!/usr/bin/env python3
+﻿#!/usr/bin/env python3
 """
 MFC dashboard  -  MODE 1: ELECTRICITY GENERATION
 Target (y): area-based power density, mW/m2 (column Power_Density_mW_per_m2_std)
@@ -46,7 +46,7 @@ warnings.filterwarnings("ignore")
 
 # ----------------------------------------------------------------------------- settings
 TARGET = "Power_Density_mW_per_m2_std"
-CAT = ["Wastewater_Type", "MFC_Configuration", "Anode_Material", "Cathode_Material"]
+CAT = ["Wastewater_Type", "MFC_Configuration"]
 NUM = ["Initial_COD_mg_L", "HRT_h"]
 # pH, Temperature, External resistance (>95 % missing) and Reactor volume (88 % missing)
 # are left out by default (cleaning report, Output 7). Use --all_features to include them.
@@ -58,7 +58,7 @@ OUT = "outputs_electricity"  # (a "_random" suffix is added for --cv random)
 
 # ----------------------------------------------------------------------------- data
 def find_file(data_dir, name):
-    for d in (data_dir, data_dir / "Project", Path(".")):
+    for d in (data_dir, data_dir / "literature", data_dir / "Project", Path("data"), Path("data/literature"), Path(".")):
         if (d / name).exists():
             return d / name
     raise FileNotFoundError(f"{name} not found in {data_dir}. Use --data_dir.")
@@ -261,15 +261,15 @@ def main():
     r = res.iloc[::-1]
     ax[0].barh(r["Model"], r["R2_mean"], xerr=r["R2_sd"], color="#2a7f62")
     ax[0].axvline(0, color="k", lw=0.8)
-    ax[0].set_xlabel("R² (study-grouped CV)")
+    ax[0].set_xlabel("RÂ² (study-grouped CV)")
     ax[0].set_title("Electricity: log10 power density - model comparison")
     p = np.clip(oof[best].mean(axis=0), LOG_MIN, LOG_MAX)
     ax[1].scatter(10 ** y, 10 ** p, c="#2a7f62")
     lim = [10 ** LOG_MIN, 10 ** LOG_MAX]
     ax[1].plot(lim, lim, "k--", lw=0.8)
     ax[1].set_xscale("log"); ax[1].set_yscale("log")
-    ax[1].set_xlabel("Actual power density (mW/m²)")
-    ax[1].set_ylabel("Predicted (out-of-fold, mW/m²)")
+    ax[1].set_xlabel("Actual power density (mW/mÂ²)")
+    ax[1].set_ylabel("Predicted (out-of-fold, mW/mÂ²)")
     ax[1].set_title(f"Best model: {best}")
     plt.tight_layout()
     plt.savefig(out / "electricity_model_comparison.png", dpi=150)

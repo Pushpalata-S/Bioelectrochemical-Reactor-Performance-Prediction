@@ -34,6 +34,7 @@ def prepare_features(df: pd.DataFrame, num_cols: Optional[List[str]] = None) -> 
     """
     Deterministic transforms: convert categoricals to object, apply log10
     to skewed continuous columns (Initial_COD_mg_L, HRT_h).
+    Strictly uses the 4 active features: CAT_FEATURES + NUM_FEATURES.
     """
     if num_cols is None:
         num_cols = NUM_FEATURES
@@ -53,7 +54,7 @@ def prepare_features(df: pd.DataFrame, num_cols: Optional[List[str]] = None) -> 
 
 
 def make_preprocessor(num_cols: Optional[List[str]] = None) -> ColumnTransformer:
-    """Construct ColumnTransformer with median imputation, scaling, and infrequent-handling OHE."""
+    """Construct ColumnTransformer with median imputation, scaling, and infrequent-handling OHE for 4 features."""
     if num_cols is None:
         num_cols = NUM_FEATURES
         
@@ -74,7 +75,7 @@ def make_preprocessor(num_cols: Optional[List[str]] = None) -> ColumnTransformer
 
 
 def build_pipeline(estimator, num_cols: Optional[List[str]] = None) -> Pipeline:
-    """Encapsulate preprocessor and estimator within a TransformedTargetRegressor with StandardScaler."""
+    """Encapsulate 4-feature preprocessor and estimator within a TransformedTargetRegressor with StandardScaler."""
     if num_cols is None:
         num_cols = NUM_FEATURES
     return Pipeline([
@@ -87,7 +88,8 @@ def build_pipeline(estimator, num_cols: Optional[List[str]] = None) -> Pipeline:
 def get_trained_electricity_model():
     """
     Fit and cache the best electricity model (Random Forest, 300 trees)
-    trained on log10(power density) across the 40 labelled rows.
+    trained on log10(power density) across the 40 labelled rows using strictly 4 features:
+    Wastewater_Type, MFC_Configuration, Initial_COD_mg_L, HRT_h.
     """
     df_el = load_electricity_data()
     train_df = df_el[df_el["Used_for_training"]].reset_index(drop=True)
@@ -105,7 +107,8 @@ def get_trained_electricity_model():
 def get_trained_wastewater_model():
     """
     Fit and cache the best wastewater ML model (Gaussian Process with RBF + WhiteKernel)
-    trained on COD removal % across the 55 labelled rows.
+    trained on COD removal % across the 55 labelled rows using strictly 4 features:
+    Wastewater_Type, MFC_Configuration, Initial_COD_mg_L, HRT_h.
     """
     df_ww = load_wastewater_data()
     train_df = df_ww[df_ww["Used_for_training"]].reset_index(drop=True)
@@ -127,18 +130,18 @@ def get_trained_wastewater_model():
 def predict_electricity_single(
     wastewater_type: str,
     configuration: str,
-    anode_material: str,
-    cathode_material: str,
     initial_cod: float,
     hrt: float,
+    **kwargs,
 ) -> Dict[str, Union[float, str]]:
-    """Predict area-based power density (mW/m2) for a single reactor specification."""
+    """
+    Predict area-based power density (mW/m2) using the 4-feature Random Forest model.
+    Inputs are strictly: Wastewater_Type, MFC_Configuration, Initial_COD_mg_L, HRT_h.
+    """
     model = get_trained_electricity_model()
     row_df = pd.DataFrame([{
         "Wastewater_Type": wastewater_type,
         "MFC_Configuration": configuration,
-        "Anode_Material": anode_material,
-        "Cathode_Material": cathode_material,
         "Initial_COD_mg_L": initial_cod,
         "HRT_h": hrt,
     }])
@@ -152,27 +155,29 @@ def predict_electricity_single(
         "pred_power_density_mW_m2": pred_physical,
         "pred_log10": round(clipped_log, 3),
         "raw_log10": round(raw_pred_log, 3),
-        "model_name": "Random Forest Regressor (300 trees)",
+        "model_name": "Random Forest Regressor (300 trees, 4 features)",
         "unit": "mW/m²",
         "log_unit": "log₁₀(mW/m²)",
+        "current_status": "Unavailable",
+        "current_message": "Measured cell current (mA) is not available in the experimental dataset.",
     }
 
 
 def predict_wastewater_single(
     wastewater_type: str,
     configuration: str,
-    anode_material: str,
-    cathode_material: str,
     initial_cod: float,
     hrt: float,
+    **kwargs,
 ) -> Dict[str, Union[float, str]]:
-    """Predict COD removal % for a single reactor specification."""
+    """
+    Predict COD removal % using the 4-feature Gaussian Process model.
+    Inputs are strictly: Wastewater_Type, MFC_Configuration, Initial_COD_mg_L, HRT_h.
+    """
     model = get_trained_wastewater_model()
     row_df = pd.DataFrame([{
         "Wastewater_Type": wastewater_type,
         "MFC_Configuration": configuration,
-        "Anode_Material": anode_material,
-        "Cathode_Material": cathode_material,
         "Initial_COD_mg_L": initial_cod,
         "HRT_h": hrt,
     }])
@@ -184,7 +189,7 @@ def predict_wastewater_single(
     return {
         "pred_cod_removal_pct": clipped_pred,
         "raw_pred": round(raw_pred, 2),
-        "model_name": "Gaussian Process Regressor (RBF + WhiteKernel)",
+        "model_name": "Gaussian Process Regressor (RBF + WhiteKernel, 4 features)",
         "unit": "%",
     }
 
@@ -228,8 +233,6 @@ def get_historical_row_data(row_id: str) -> Optional[Dict]:
         "Study_ID": rel.get("Study_ID", "Unknown"),
         "Wastewater_Type": rel.get("Wastewater_Type", "Unknown"),
         "MFC_Configuration": rel.get("MFC_Configuration", "Unknown"),
-        "Anode_Material": rel.get("Anode_Material", "Unknown"),
-        "Cathode_Material": rel.get("Cathode_Material", "Unknown"),
         "Initial_COD_mg_L": rel.get("Initial_COD_mg_L", np.nan),
         "HRT_h": rel.get("HRT_h", np.nan),
         

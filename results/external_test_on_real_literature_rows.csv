@@ -1,0 +1,11 @@
+Mode,Model,n_real_rows,n_rows_with_imputed_COD_or_HRT,External_R2,External_MAE,Bias_mean_pred_minus_actual
+Mode1_Electricity,Random Forest,20,18,-0.728,1.208,0.836
+Mode1_Electricity,Extra Trees,20,18,-0.64,1.161,0.799
+Mode1_Electricity,Gradient Boosting,20,18,-0.687,1.157,0.806
+Mode1_Electricity,Gaussian Process,20,18,-0.625,1.131,0.766
+Mode1_Electricity,Mean baseline,20,18,-0.709,1.198,0.974
+Mode2_Wastewater,Random Forest,28,18,-0.927,22.68,-17.382
+Mode2_Wastewater,Extra Trees,28,18,-1.295,24.836,-19.733
+Mode2_Wastewater,Gradient Boosting,28,18,-0.79,22.16,-16.661
+Mode2_Wastewater,Gaussian Process,28,18,-1.015,23.538,-18.256
+Mode2_Wastewater,Mean baseline,28,18,-0.684,21.544,-15.421

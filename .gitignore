@@ -1,4 +1,3 @@
-
 # Python
 __pycache__/
 *.py[cod]
@@ -12,9 +11,11 @@ venv/
 # Local editor settings
 .vscode/
 
-# Generated model artifacts
+# Generated model artifacts & intermediate caches
 *.pkl
+models/_*.joblib
 *.joblib
+!models/*_best_*.joblib
 
 # Operating system files
 .DS_Store

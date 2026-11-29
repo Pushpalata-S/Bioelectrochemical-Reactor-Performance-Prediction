@@ -1,4 +1,4 @@
-#!/usr/bin/env python3
+﻿#!/usr/bin/env python3
 """
 MFC dashboard  -  MODE 2: WASTEWATER TREATMENT
 Target (y): COD removal, %           (column COD_Removal_pct in MFC_targets_NOT_features.csv)
@@ -44,7 +44,7 @@ warnings.filterwarnings("ignore")
 
 # ----------------------------------------------------------------------------- settings
 TARGET = "COD_Removal_pct"
-CAT = ["Wastewater_Type", "MFC_Configuration", "Anode_Material", "Cathode_Material"]
+CAT = ["Wastewater_Type", "MFC_Configuration"]
 NUM = ["Initial_COD_mg_L", "HRT_h"]
 # pH, Temperature, External resistance (>95 % missing) and Reactor volume (88 % missing)
 # are left out by default (cleaning report, Output 7). Use --all_features to include them.
@@ -55,7 +55,7 @@ OUT = "outputs_wastewater"  # (a "_random" suffix is added for --cv random)
 
 # ----------------------------------------------------------------------------- data
 def find_file(data_dir, name):
-    for d in (data_dir, data_dir / "Project", Path(".")):
+    for d in (data_dir, data_dir / "literature", data_dir / "Project", Path("data"), Path("data/literature"), Path(".")):
         if (d / name).exists():
             return d / name
     raise FileNotFoundError(f"{name} not found in {data_dir}. Use --data_dir.")
@@ -254,7 +254,7 @@ def main():
     r = res.iloc[::-1]
     ax[0].barh(r["Model"], r["R2_mean"], xerr=r["R2_sd"], color="#2a7f62")
     ax[0].axvline(0, color="k", lw=0.8)
-    ax[0].set_xlabel("R² (study-grouped CV)")
+    ax[0].set_xlabel("RÂ² (study-grouped CV)")
     ax[0].set_title("Wastewater: COD removal - model comparison")
     p = np.clip(oof[best].mean(axis=0), 0, 100)
     ax[1].scatter(y, p, c="#2a7f62")
