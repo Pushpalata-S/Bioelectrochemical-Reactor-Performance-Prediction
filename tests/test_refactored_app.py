@@ -76,12 +76,13 @@ class TestFourFeatureDashboard(unittest.TestCase):
         content = " ".join([m.value for m in at.markdown])
         self.assertIn("Electricity Generation Prediction", content)
 
-        # Verify strictly FOUR inputs exist (2 selectbox, 2 number_input)
+        # 4 reactor inputs (2 selectbox, 2 number_input) + 2 electrical inputs for current
         selectbox_labels = [sb.label for sb in at.selectbox]
         number_input_labels = [ni.label for ni in at.number_input]
 
         self.assertEqual(selectbox_labels, ["Wastewater Type", "MFC Configuration"])
-        self.assertEqual(number_input_labels, ["Initial COD Concentration (mg/L)", "Hydraulic Retention Time (HRT) (hours)"])
+        self.assertEqual(number_input_labels, ["Initial COD Concentration (mg/L)", "Hydraulic Retention Time (HRT) (hours)",
+                                               "pH Value", "External Resistance (Ω)", "Anode Area (cm²)"])
 
         # Ensure Anode and Cathode inputs are COMPLETELY absent
         self.assertNotIn("Anode Material", selectbox_labels)
@@ -108,8 +109,9 @@ class TestFourFeatureDashboard(unittest.TestCase):
         self.assertIn("Predicted Power Density", post_content)
         self.assertIn("mW/m²", post_content)
         self.assertIn("Predicted Current", post_content)
-        self.assertIn("Unavailable", post_content)
-        self.assertIn("Measured cell current (mA) was not recorded in the curated experimental dataset", post_content)
+        self.assertIn(">mA</span>", post_content)
+        self.assertIn("A/m²", post_content)
+        self.assertIn("trained on synthetic Mode 1 data", post_content)
         self.assertIn("Random Forest Regressor (300 trees, 4 features)", post_content)
 
         # Verify scientific explanation
@@ -203,6 +205,24 @@ class TestFourFeatureDashboard(unittest.TestCase):
         self.assertEqual(res["unit"], "mW/m²")
         self.assertEqual(res["current_status"], "Unavailable")
         self.assertTrue(1.0 < res["pred_power_density_mW_m2"] < 1000.0)
+
+    def test_current_prediction_synthetic_model(self):
+        """Current model: positive mA for a mapped case, 'Not covered' for an unmapped type."""
+        from src.current_model import predict_current_single
+        res = predict_current_single("Sewage (raw)", "Tubular", 500.0, 24.0, 1000.0, 25.0, 7.0)
+        self.assertEqual(res["status"], "OK")
+        self.assertTrue(0.0 < res["current_mA"] < 100.0)
+        self.assertAlmostEqual(res["current_mA"], res["current_density_A_m2"] * 25.0 * 0.1, places=2)
+        self.assertGreater(res["cv_r2"], 0.7)
+        # Lower load resistance should give more current
+        low = predict_current_single("Sewage (raw)", "Tubular", 500.0, 24.0, 100.0, 25.0, 7.0)
+        self.assertGreater(low["current_mA"], res["current_mA"])
+        # Varying pH should produce valid current predictions
+        res_ph6 = predict_current_single("Sewage (raw)", "Tubular", 500.0, 24.0, 1000.0, 25.0, 6.0)
+        self.assertEqual(res_ph6["status"], "OK")
+        self.assertTrue(0.0 < res_ph6["current_mA"] < 100.0)
+        self.assertEqual(predict_current_single("Urine", "Tubular", 500.0, 24.0, 1000.0, 25.0, 7.0)["status"], "Not covered")
+        self.assertEqual(predict_current_single("Sewage (raw)", "Constructed wetland-MFC", 500.0, 24.0, 1000.0, 25.0, 7.0)["status"], "Not covered")
 
     def test_wastewater_prediction_four_features(self):
         """Verify 4-feature wastewater prediction produces expected percentage."""
